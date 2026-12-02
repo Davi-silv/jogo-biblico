@@ -1,0 +1,14 @@
+# Vercel
+.vercel/
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+
+# Arquivos temporários de teste
+_verificar-*
+*.tmp
+.vercel

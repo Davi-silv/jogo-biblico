@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f5a94" />
+  <meta name="description" content="Quiz e quebra-cabeça bíblico para jogar em família, no computador ou no celular." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Jogos Bíblicos" />
+  <title>Jogos Bíblicos em Família</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icones/icone-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icones/icone-180.png" />
+  <link rel="stylesheet" href="estilo.css" />
+  <script src="pwa-cedo.js"></script>
+</head>
+<body>
+  <main class="app">
+
+    <!-- MENU PRINCIPAL -->
+    <section id="tela-menu" class="tela ativa">
+      <div class="titulo">
+        <div class="titulo-emoji">📖</div>
+        <h1>Jogos Bíblicos em Família</h1>
+        <p>Escolha um jogo para começar!</p>
+      </div>
+      <button id="menu-quiz" class="cartao-menu" type="button">
+        <span class="emoji">❓</span>
+        <span><b>Quiz Bíblico</b><small>Perguntas e respostas para toda a família</small></span>
+      </button>
+      <button id="menu-puzzle" class="cartao-menu" type="button">
+        <span class="emoji">🧩</span>
+        <span><b>Quebra-cabeça Bíblico</b><small>Monte imagens das histórias da Bíblia</small></span>
+      </button>
+      <button id="btn-instalar" class="btn-secundario escondido" type="button">⬇ Instalar o jogo neste aparelho</button>
+      <p id="dica-instalar" class="dica-instalar escondido"></p>
+    </section>
+
+    <!-- QUIZ: Configuração -->
+    <section id="tela-inicio" class="tela">
+      <button class="btn-voltar" type="button" data-menu>← Menu</button>
+      <div class="titulo">
+        <div class="titulo-emoji">❓</div>
+        <h1>Quiz Bíblico em Família</h1>
+        <p>Aprender e se divertir juntos!</p>
+      </div>
+
+      <div class="cartao">
+        <h2>1. Quem vai jogar?</h2>
+        <div id="lista-jogadores"></div>
+        <button id="btn-add-jogador" class="btn-secundario" type="button">+ Adicionar jogador</button>
+      </div>
+
+      <div class="cartao">
+        <h2>2. Escolha o assunto</h2>
+        <div id="opcoes-categoria" class="grade-opcoes"></div>
+      </div>
+
+      <div class="cartao">
+        <h2>3. Nível das perguntas</h2>
+        <div id="opcoes-nivel" class="grade-opcoes"></div>
+      </div>
+
+      <div class="cartao">
+        <h2>4. Quantas perguntas?</h2>
+        <div id="opcoes-quantidade" class="grade-opcoes"></div>
+      </div>
+
+      <button id="btn-comecar" class="btn-grande" type="button">▶ Começar o jogo</button>
+      <p id="aviso-inicio" class="aviso"></p>
+    </section>
+
+    <!-- TELA 2: Pergunta -->
+    <section id="tela-jogo" class="tela">
+      <div class="topo-jogo">
+        <div id="progresso-texto">Pergunta 1 de 10</div>
+        <div class="barra"><div id="barra-progresso"></div></div>
+      </div>
+
+      <div id="placar" class="placar"></div>
+
+      <div id="vez" class="vez"></div>
+
+      <div class="cartao pergunta-cartao">
+        <div id="categoria-pergunta" class="etiqueta"></div>
+        <h2 id="texto-pergunta"></h2>
+        <div id="respostas" class="respostas"></div>
+
+        <div id="feedback" class="feedback escondido">
+          <div id="feedback-titulo"></div>
+          <div id="feedback-explicacao"></div>
+        </div>
+
+        <button id="btn-proxima" class="btn-grande escondido" type="button">Próxima ➜</button>
+      </div>
+    </section>
+
+    <!-- TELA 3: Fim de jogo -->
+    <section id="tela-final" class="tela">
+      <div class="titulo">
+        <div class="titulo-emoji">🏆</div>
+        <h1 id="final-titulo">Fim de jogo!</h1>
+        <p id="final-subtitulo"></p>
+      </div>
+
+      <div id="ranking" class="cartao"></div>
+
+      <div class="cartao versiculo">
+        <p>"Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho."</p>
+        <small>Salmo 119:105</small>
+      </div>
+
+      <button id="btn-jogar-de-novo" class="btn-grande" type="button">🔄 Jogar de novo</button>
+      <button id="btn-voltar-inicio" class="btn-secundario" type="button">Mudar jogadores ou assunto</button>
+      <button class="btn-secundario" type="button" data-menu>Voltar ao menu de jogos</button>
+    </section>
+
+    <!-- QUEBRA-CABEÇA: Escolha da imagem -->
+    <section id="tela-puzzle-config" class="tela">
+      <button class="btn-voltar" type="button" data-menu>← Menu</button>
+      <div class="titulo">
+        <div class="titulo-emoji">🧩</div>
+        <h1>Quebra-cabeça Bíblico</h1>
+        <p>Monte a imagem e descubra a história!</p>
+      </div>
+
+      <div class="cartao">
+        <h2>1. Escolha a imagem</h2>
+        <div id="puzzle-imagens" class="grade-imagens"></div>
+      </div>
+
+      <div class="cartao">
+        <h2>2. Quantas peças?</h2>
+        <div id="puzzle-nivel" class="grade-opcoes"></div>
+      </div>
+
+      <button id="btn-puzzle-comecar" class="btn-grande" type="button">▶ Montar!</button>
+    </section>
+
+    <!-- QUEBRA-CABEÇA: Jogo -->
+    <section id="tela-puzzle" class="tela">
+      <div class="titulo pequeno">
+        <h1 id="puzzle-titulo"></h1>
+      </div>
+
+      <div class="puzzle-status">
+        <span id="puzzle-jogadas">Jogadas: 0</span>
+        <span id="puzzle-tempo">⏱ 0:00</span>
+        <span id="puzzle-certas">0 no lugar</span>
+      </div>
+
+      <p id="puzzle-dica" class="dica-texto">Toque numa peça e depois em outra para trocar de lugar. Você também pode arrastar!</p>
+
+      <div id="puzzle-area" class="puzzle-area">
+        <div id="puzzle-tabuleiro" class="tabuleiro"></div>
+        <img id="puzzle-modelo" class="modelo escondido" alt="Modelo da imagem" />
+      </div>
+
+      <div id="puzzle-botoes" class="puzzle-botoes">
+        <button id="btn-puzzle-modelo" class="btn-secundario" type="button">👁 Ver modelo</button>
+        <button id="btn-puzzle-embaralhar" class="btn-secundario" type="button">🔀 Embaralhar de novo</button>
+        <button id="btn-puzzle-trocar" class="btn-secundario" type="button">🖼 Escolher outra imagem</button>
+      </div>
+
+      <div id="puzzle-vitoria" class="cartao vitoria escondido">
+        <div class="titulo-emoji">🎉</div>
+        <h2 id="puzzle-vitoria-titulo"></h2>
+        <p id="puzzle-vitoria-resumo"></p>
+        <p id="puzzle-historia"></p>
+        <p class="versiculo-texto" id="puzzle-versiculo"></p>
+        <button id="btn-puzzle-de-novo" class="btn-grande" type="button">🔄 Jogar de novo</button>
+        <button id="btn-puzzle-outra" class="btn-secundario" type="button">🖼 Escolher outra imagem</button>
+        <button class="btn-secundario" type="button" data-menu>Voltar ao menu de jogos</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="perguntas.js"></script>
+  <script src="jogo.js"></script>
+  <script src="imagens-puzzle.js"></script>
+  <script src="puzzle.js"></script>
+  <script src="pwa.js"></script>
+</body>
+</html>
