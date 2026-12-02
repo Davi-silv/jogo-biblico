@@ -174,13 +174,11 @@ Se criar um **arquivo novo** (por exemplo, um novo `.js`), acrescente o nome del
 
 ## Publicação (GitHub e Vercel)
 
-O projeto está em https://github.com/Davi-silv/jogo-biblico e o site é publicado na Vercel.
+O código está em https://github.com/Davi-silv/jogo-biblico e o site é publicado na Vercel.
 
-### Vercel
+### Atualizar o site na Vercel
 
-Com o repositório conectado, **cada `git push` na branch `main` publica uma nova versão automaticamente**.
-
-Para publicar manualmente pelo computador:
+Depois de mudar o jogo, publique a nova versão pelo computador:
 
 ```bash
 npm i -g vercel
@@ -189,6 +187,22 @@ vercel deploy --prod
 ```
 
 O `vercel.json` já configura os cabeçalhos de segurança e o cache. Não é preciso nenhuma configuração de build: escolha o preset **Other** e deixe o diretório de saída vazio.
+
+### Publicar automaticamente a cada `git push` (opcional)
+
+Por enquanto a publicação na Vercel é manual. Para a Vercel publicar sozinha a cada `git push` na branch `main`, conecte o repositório ao projeto:
+
+1. Abra o projeto em https://vercel.com.
+2. Vá em **Settings → Git → Connect Git Repository**.
+3. Escolha `Davi-silv/jogo-biblico`.
+
+### Guardar as alterações no GitHub
+
+```bash
+git add -A
+git commit -m "Descreva a mudança"
+git push
+```
 
 ### Hospedar em outro lugar
 
